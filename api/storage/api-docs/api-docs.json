@@ -1,0 +1,731 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "AspirasiUMM API",
+        "description": "Dokumentasi API untuk project AspirasiUMM",
+        "version": "1.0.0"
+    },
+    "paths": {
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login user",
+                "operationId": "222b2625838e3c57e017987f73598fda",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "nim",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "nim": {
+                                        "type": "string",
+                                        "example": "20210001"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "12345678"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Successful login",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "properties": {
+                                        "user": {
+                                            "type": "object"
+                                        },
+                                        "token": {
+                                            "type": "string",
+                                            "example": "1|Xasd123...token_sanctum..."
+                                        }
+                                    },
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Invalid credentials"
+                    }
+                }
+            }
+        },
+        "/api/comment": {
+            "get": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Get paginated list of comments",
+                "operationId": "f02d2ac1ce8e8c00ab1034deddbc77cb",
+                "responses": {
+                    "200": {
+                        "description": "List of comments retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/complaint/{id}/comments": {
+            "get": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Get all comments for a complaint",
+                "operationId": "06badc4be22ac5d658c9fd70df1107da",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Complaint ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of comments for complaint retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/complaint/{id}/comment": {
+            "post": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Add comment to a complaint",
+                "operationId": "4fed73f3869a17ffe94ea1333d8773e0",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Complaint ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 1
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "user_id",
+                                    "isi_komentar",
+                                    "is_admin"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "type": "string",
+                                        "example": "20210001"
+                                    },
+                                    "isi_komentar": {
+                                        "type": "string",
+                                        "example": "Komentar baru"
+                                    },
+                                    "is_admin": {
+                                        "type": "boolean",
+                                        "example": false
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Comment created successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/comment/{id}": {
+            "get": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Get single comment by ID",
+                "operationId": "ff3446796a77dbaf9c9e9d8c70921430",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Comment ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Comment detail retrieved successfully"
+                    }
+                }
+            }
+        },
+        "/api/complaint/comment/{id}": {
+            "put": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Update comment by ID",
+                "operationId": "5d95fc9e8082711e0194e077e7a69f29",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Comment ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "isi_komentar"
+                                ],
+                                "properties": {
+                                    "isi_komentar": {
+                                        "type": "string",
+                                        "example": "Komentar diperbarui"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Comment updated successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Comments"
+                ],
+                "summary": "Delete comment by ID",
+                "operationId": "6135cbd587909bab4c566fd327f71613",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Comment ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer",
+                            "example": 5
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Comment deleted successfully"
+                    }
+                }
+            }
+        },
+        "/api/complaint": {
+            "get": {
+                "tags": [
+                    "Complaints"
+                ],
+                "summary": "Get list of complaints",
+                "operationId": "b4c2c107906d7f654e4d4dfd8149341c",
+                "responses": {
+                    "200": {
+                        "description": "List Data Complaint"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Complaints"
+                ],
+                "summary": "Create new complaint",
+                "operationId": "71a5052ae0beb824f1078aec8474b6dd",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "user_id",
+                                    "judul",
+                                    "deskripsi",
+                                    "status",
+                                    "kategori"
+                                ],
+                                "properties": {
+                                    "user_id": {
+                                        "type": "string",
+                                        "example": "2023012345"
+                                    },
+                                    "judul": {
+                                        "type": "string",
+                                        "example": "Lampu Jalan Mati"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "example": "Lampu jalan di RT 2 RW 5 mati sudah 1 minggu."
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "unanswered"
+                                    },
+                                    "kategori": {
+                                        "type": "string",
+                                        "example": "Fasilitas Umum"
+                                    },
+                                    "foto_bukti": {
+                                        "description": "Photo evidence (optional)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Data Complaint Berhasil Ditambahkan"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    }
+                }
+            }
+        },
+        "/api/complaint/{id}": {
+            "get": {
+                "tags": [
+                    "Complaints"
+                ],
+                "summary": "Get complaint detail",
+                "operationId": "6970e6ed9e76030c0d2a05f2005b00e5",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Complaint ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Detail Data Complaint"
+                    },
+                    "404": {
+                        "description": "Complaint not found"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Complaints"
+                ],
+                "summary": "Update complaint",
+                "operationId": "62a501535e33a7e17404b8fad193c834",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Complaint ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "properties": {
+                                    "_method": {
+                                        "description": "Method spoofing for file upload",
+                                        "type": "string",
+                                        "example": "PUT"
+                                    },
+                                    "judul": {
+                                        "type": "string",
+                                        "example": "Lampu Jalan Mati di RT 2"
+                                    },
+                                    "deskripsi": {
+                                        "type": "string",
+                                        "example": "Lampu jalan mati sudah 2 minggu."
+                                    },
+                                    "status": {
+                                        "type": "string",
+                                        "example": "answered"
+                                    },
+                                    "kategori": {
+                                        "type": "string",
+                                        "example": "Fasilitas Umum"
+                                    },
+                                    "foto_bukti": {
+                                        "description": "New photo evidence (optional)",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Data Complaint Berhasil Diubah"
+                    },
+                    "422": {
+                        "description": "Validation Error"
+                    },
+                    "404": {
+                        "description": "Complaint not found"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "Complaints"
+                ],
+                "summary": "Delete complaint",
+                "operationId": "10d1dd9afe80a1edbd4dad33f888d1c2",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Complaint ID",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Data Complaint Berhasil Dihapus"
+                    },
+                    "404": {
+                        "description": "Complaint not found"
+                    }
+                }
+            }
+        },
+        "/api/faqs": {
+            "get": {
+                "tags": [
+                    "FAQs"
+                ],
+                "summary": "Get list of FAQs",
+                "operationId": "1cf6a38b9bfb7aa285a9c5c6657be48c",
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "FAQs"
+                ],
+                "summary": "Create new FAQ",
+                "operationId": "a8788f6bdc2b28153abf26ce09976903",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "question",
+                                    "answer"
+                                ],
+                                "properties": {
+                                    "question": {
+                                        "type": "string",
+                                        "example": "Apa itu Laravel?"
+                                    },
+                                    "answer": {
+                                        "type": "string",
+                                        "example": "Laravel adalah framework PHP."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "FAQ created successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/faqs/{id}": {
+            "get": {
+                "tags": [
+                    "FAQs"
+                ],
+                "summary": "Get FAQ by ID",
+                "operationId": "937cbd01aaba46aaec787b0489e2df79",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "FAQ detail"
+                    },
+                    "404": {
+                        "description": "FAQ not found"
+                    }
+                }
+            },
+            "put": {
+                "tags": [
+                    "FAQs"
+                ],
+                "summary": "Update FAQ",
+                "operationId": "5dd1be50e3d579b2872adec93cc07593",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "required": [
+                                    "question",
+                                    "answer"
+                                ],
+                                "properties": {
+                                    "question": {
+                                        "type": "string",
+                                        "example": "Apa itu PHP?"
+                                    },
+                                    "answer": {
+                                        "type": "string",
+                                        "example": "PHP adalah bahasa pemrograman web."
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "FAQ updated successfully"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            },
+            "delete": {
+                "tags": [
+                    "FAQs"
+                ],
+                "summary": "Delete FAQ",
+                "operationId": "0f53ce1b443d43edda00d2f0a4d3c105",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "FAQ deleted successfully"
+                    },
+                    "404": {
+                        "description": "FAQ not found"
+                    }
+                }
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get list of users",
+                "operationId": "566aed8efb436ca506e0ef51a032ecd9",
+                "responses": {
+                    "200": {
+                        "description": "List Data User"
+                    }
+                }
+            },
+            "post": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Register a new user",
+                "operationId": "be551c1d694a01c164966f58bfa77013",
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "multipart/form-data": {
+                            "schema": {
+                                "required": [
+                                    "name",
+                                    "nim",
+                                    "password",
+                                    "role",
+                                    "image"
+                                ],
+                                "properties": {
+                                    "name": {
+                                        "type": "string",
+                                        "example": "John Doe"
+                                    },
+                                    "nim": {
+                                        "type": "string",
+                                        "example": "20231001"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "example": "password123"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "example": "mahasiswa"
+                                    },
+                                    "image": {
+                                        "description": "Upload user profile image",
+                                        "type": "string",
+                                        "format": "binary"
+                                    }
+                                },
+                                "type": "object"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User successfully registered"
+                    },
+                    "422": {
+                        "description": "Validation error"
+                    }
+                }
+            }
+        },
+        "/api/users/{nim}": {
+            "get": {
+                "tags": [
+                    "Users"
+                ],
+                "summary": "Get user detail by NIM",
+                "operationId": "46470168c37cc6d3d78e6a22b80fdacc",
+                "parameters": [
+                    {
+                        "name": "nim",
+                        "in": "path",
+                        "description": "NIM of the user",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "example": "20231001"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User detail"
+                    },
+                    "404": {
+                        "description": "User not found"
+                    }
+                }
+            }
+        }
+    },
+    "tags": [
+        {
+            "name": "Auth",
+            "description": "Auth"
+        },
+        {
+            "name": "Comments",
+            "description": "Comments"
+        },
+        {
+            "name": "Complaints",
+            "description": "Complaints"
+        },
+        {
+            "name": "FAQs",
+            "description": "FAQs"
+        },
+        {
+            "name": "Users",
+            "description": "Users"
+        }
+    ]
+}
